@@ -1,4 +1,3 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import './index.css'
@@ -12,8 +11,8 @@ import Drivers from './routes/Drivers.tsx'
 import Driver from './routes/Driver.tsx'
 import Teams from './routes/Teams.tsx'
 import Team from './routes/Team.tsx'
-import Tracks from './Tracks.tsx'
-import Track from './Track.tsx'
+import Tracks from './routes/Tracks.tsx'
+import Track from './routes/Track.tsx'
 import Live from './routes/Live.tsx'
 
 const root = document.getElementById("root")!;
