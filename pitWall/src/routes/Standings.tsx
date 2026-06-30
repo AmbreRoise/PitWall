@@ -7,16 +7,16 @@ export default function Standings() {
     /*
     TODO : 
     - rajouter select pour la saison à voir
-    - "menu" pour choisir si visionnage du drivers ou contructors championship
     */
 
     const [tab, setTab] = useState<"drivers" | "constructors">("drivers");
+    const [season, setSeason] = useState<string>("2026");
 
     return (
         <div id="info">
             <div className="standings-header">
                 <h1>Standings</h1>
-                <select className="season-select" defaultValue="2026">
+                <select className="season-select" value={season} onChange={(e) => setSeason(e.target.value)}>
                     <option value="2026">2026 Season</option>
                     <option value="2025">2025 Season</option>
                     <option value="2024">2024 Season</option>
@@ -38,12 +38,12 @@ export default function Standings() {
                 </button>
             </div>
 
-            {tab === "drivers" ? <DriversChampionship /> : <ConstructorsChampionship />}
+            {tab === "drivers" ? <DriversChampionship season={season} /> : <ConstructorsChampionship season={season} />}
         </div>
     );
 }
 
-function DriversChampionship() {
+function DriversChampionship({ season }: { season: string }) {
     const [infos, setInfos] = useState<DriversChampionship[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
@@ -52,7 +52,7 @@ function DriversChampionship() {
         setLoading(true);
 
         try {
-            const data = await get_drivers_championship();
+            const data = await get_drivers_championship(Number(season));
             setInfos(data);
         }
         catch (Error) {
@@ -64,7 +64,7 @@ function DriversChampionship() {
 
     useEffect(() => {
         loadInfos();
-    }, []);
+    }, [season]);
 
     const maxPts = infos[0]?.points ?? 1;
 
@@ -103,7 +103,9 @@ function DriversChampionship() {
                                         </Link>
                                     </td>
                                     <td>
-                                        <span className="team-badge">{d.team.teamName}</span>
+                                        <Link to={"teams/" + d.teamId}>
+                                            <span className="team-badge">{d.team.teamName}</span>
+                                        </Link>
                                     </td>
                                     <td className="text-right text-muted">{d.wins}</td>
                                     <td className="text-right text-bold">{d.points}</td>
@@ -122,7 +124,7 @@ function DriversChampionship() {
     );
 }
 
-function ConstructorsChampionship() {
+function ConstructorsChampionship({ season }: { season: string }) {
     const [infos, setInfos] = useState<ConstructorsChampionships[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
@@ -131,7 +133,7 @@ function ConstructorsChampionship() {
         setLoading(true);
 
         try {
-            const data = await get_constructors_championship();
+            const data = await get_constructors_championship(Number(season));
             setInfos(data);
         }
         catch (Error) {
@@ -143,7 +145,7 @@ function ConstructorsChampionship() {
 
     useEffect(() => {
         loadInfos();
-    }, []);
+    }, [season]);
 
     const maxPts = infos[0]?.points ?? 1;
 
