@@ -161,7 +161,7 @@ export async function get_drivers_of_team(teamId: string, year?: number) {
 
     const json = await res.json();
     const team: Team = json.team;
-    const drivers: Driver[] = json.drivers;
+    const drivers: Driver[] = json.drivers.map((d: any) => d.driver);
 
     return { team, drivers };
 }
