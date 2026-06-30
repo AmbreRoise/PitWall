@@ -573,3 +573,212 @@ ul {
 .standings-error {
   color: var(--f1-red);
 }
+
+/* ====== Teams page ====== */
+
+.teams-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  background: var(--bg-primary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 500px;
+  height: 100%;
+  width: 100%;
+}
+
+/* ----- Sidebar (liste des teams) ----- */
+
+.teams-sidebar {
+  background: var(--bg-sidebar);
+  border-right: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.teams-search {
+  margin: 12px;
+  width: calc(100% - 24px);
+}
+
+.teams-status {
+  padding: 0 14px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.teams-status--error {
+  color: var(--f1-red);
+}
+
+.teams-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+  line-height: 1;
+}
+
+.teams-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  color: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.teams-list-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.teams-list-item--active {
+  background: rgba(225, 6, 0, 0.15);
+  border-left-color: var(--f1-red);
+}
+
+.teams-list-item-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-sidebar);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teams-list-item--active .teams-list-item-name {
+  color: var(--text-sidebar-active);
+}
+
+.teams-list-item-nat {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ----- Detail panel ----- */
+
+.teams-detail {
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+.team-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+
+.team-detail-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.team-detail-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.team-detail-header a {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* ----- Stat cards ----- */
+
+.team-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.team-stat-card {
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.team-stat-label {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.team-stat-value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ----- Drivers grid ----- */
+
+.team-drivers-title {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.team-drivers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.team-driver-card {
+  display: block;
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.team-driver-card:hover {
+  background: var(--bg-secondary);
+  border-color: var(--f1-red);
+}
+
+.team-driver-name {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.team-driver-meta {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ----- Responsive ----- */
+
+@media (max-width: 720px) {
+  .teams-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .teams-sidebar {
+    border-right: none;
+    border-bottom: 0.5px solid var(--border);
+    max-height: 240px;
+  }
+
+  .team-detail-stats,
+  .team-drivers-grid {
+    grid-template-columns: 1fr;
+  }
+}
