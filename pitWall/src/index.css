@@ -6,16 +6,17 @@
   box-sizing: border-box;
 
   --f1-red: #E10600;
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --bg-tertiary: #efefef;
-  --bg-sidebar: #1a1a1a;
-  --text-primary: #111111;
-  --text-secondary: #555555;
-  --text-muted: #999999;
-  --text-sidebar: rgba(255, 255, 255, 0.6);
+  --bg-primary: #1c1c1c;
+  --bg-secondary: #262626;
+  --bg-tertiary: #0d0d0d;
+  --bg-sidebar: #161616;
+  --bg-elevated: #232323;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #707070;
+  --text-sidebar: rgba(255, 255, 255, 0.5);
   --text-sidebar-active: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
+  --border: rgba(255, 255, 255, 0.08);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -318,6 +319,14 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-height: 0;
+}
+
+#info>.standings-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 #info ul {
@@ -349,17 +358,95 @@ ul {
   overflow: hidden;
 }
 
+.standings-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.season-select {
+  background-color: var(--bg-elevated);
+  border: 0.5px solid var(--border);
+  color: var(--text-primary);
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 500;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+.tabs-pill {
+  display: inline-flex;
+  background-color: var(--bg-elevated);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.25rem;
+  gap: 0.25rem;
+  width: fit-content;
+}
+
+.tabs-pill button {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.5rem 1.1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.tabs-pill button:hover {
+  box-shadow: none;
+  color: var(--text-primary);
+}
+
+.tabs-pill button.active {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+
+
 .standings-card-header {
   padding: 0.75rem 1.25rem;
   border-bottom: 0.5px solid var(--border);
   font-weight: 500;
   font-size: 0.875rem;
   color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.standings-card-header .round-info {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.standings-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
 }
 
 .standings-table {
   width: 100%;
+  min-width: 480px;
   border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.standings-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-primary);
+  z-index: 1;
 }
 
 .standings-table th {
@@ -390,7 +477,19 @@ ul {
 .pos {
   font-weight: 500;
   color: var(--text-muted);
-  width: 2rem;
+  width: 2.5rem;
+}
+
+.team-col {
+  width: 140px;
+}
+
+.wins-col {
+  width: 70px;
+}
+
+.pts-col {
+  width: 70px;
 }
 
 .pos-1 {
@@ -410,11 +509,15 @@ ul {
   flex-direction: column;
   gap: 1px;
   color: inherit;
+  overflow: hidden;
 }
 
 .driver-name {
   font-weight: 500;
   color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .driver-short {

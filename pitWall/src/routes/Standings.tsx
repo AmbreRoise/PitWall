@@ -10,11 +10,35 @@ export default function Standings() {
     - "menu" pour choisir si visionnage du drivers ou contructors championship
     */
 
+    const [tab, setTab] = useState<"drivers" | "constructors">("drivers");
+
     return (
         <div id="info">
-            <h1>Standings</h1>
-            <DriversChampionship />
-            <ConstructorsChampionship />
+            <div className="standings-header">
+                <h1>Standings</h1>
+                <select className="season-select" defaultValue="2026">
+                    <option value="2026">2026 Season</option>
+                    <option value="2025">2025 Season</option>
+                    <option value="2024">2024 Season</option>
+                </select>
+            </div>
+
+            <div className="tabs-pill">
+                <button
+                    className={tab === "drivers" ? "active" : ""}
+                    onClick={() => setTab("drivers")}
+                >
+                    Drivers
+                </button>
+                <button
+                    className={tab === "constructors" ? "active" : ""}
+                    onClick={() => setTab("constructors")}
+                >
+                    Constructors
+                </button>
+            </div>
+
+            {tab === "drivers" ? <DriversChampionship /> : <ConstructorsChampionship />}
         </div>
     );
 }
@@ -48,6 +72,7 @@ function DriversChampionship() {
         <div className="standings-card">
             <div className="standings-card-header">
                 <span>Drivers championship</span>
+                {/* TODO: afficher le round courant ici, ex: <span className="round-info">After round {currentRound}</span> — à brancher sur la donnée réelle de round/season une fois disponible dans l'API */}
             </div>
 
             {error && <p className="standings-error">{error}</p>}
@@ -55,41 +80,43 @@ function DriversChampionship() {
             {loading ? (
                 <p className="standings-loading">Loading...</p>
             ) : (
-                <table className="standings-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Driver</th>
-                            <th>Team</th>
-                            <th className="text-right">Wins</th>
-                            <th className="text-right">Pts</th>
-                            <th className="bar-col"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {infos.map(d => (
-                            <tr key={d.classificationId}>
-                                <td className={`pos pos-${d.position}`}>{d.position}</td>
-                                <td>
-                                    <Link to={"/drivers/" + d.driverId} className="driver-cell">
-                                        <span className="driver-name">{d.driver.name} {d.driver.surname}</span>
-                                        <span className="driver-short">{d.driver.shortName} · {d.driver.number}</span>
-                                    </Link>
-                                </td>
-                                <td>
-                                    <span className="team-badge">{d.team.teamName}</span>
-                                </td>
-                                <td className="text-right text-muted">{d.wins}</td>
-                                <td className="text-right text-bold">{d.points}</td>
-                                <td className="bar-col">
-                                    <div className="bar-wrap">
-                                        <div className="bar" style={{ width: `${(d.points / maxPts) * 100}%` }} />
-                                    </div>
-                                </td>
+                <div className="standings-table-wrap">
+                    <table className="standings-table">
+                        <thead>
+                            <tr>
+                                <th className="pos">#</th>
+                                <th>Driver</th>
+                                <th className="team-col">Team</th>
+                                <th className="text-right wins-col">Wins</th>
+                                <th className="text-right pts-col">Pts</th>
+                                <th className="bar-col"></th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {infos.map(d => (
+                                <tr key={d.classificationId}>
+                                    <td className={`pos pos-${d.position}`}>{d.position}</td>
+                                    <td>
+                                        <Link to={"/drivers/" + d.driverId} className="driver-cell">
+                                            <span className="driver-name">{d.driver.name} {d.driver.surname}</span>
+                                            <span className="driver-short">{d.driver.shortName} · {d.driver.number}</span>
+                                        </Link>
+                                    </td>
+                                    <td>
+                                        <span className="team-badge">{d.team.teamName}</span>
+                                    </td>
+                                    <td className="text-right text-muted">{d.wins}</td>
+                                    <td className="text-right text-bold">{d.points}</td>
+                                    <td className="bar-col">
+                                        <div className="bar-wrap">
+                                            <div className="bar" style={{ width: `${(d.points / maxPts) * 100}%` }} />
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             )}
         </div>
     );
@@ -124,6 +151,7 @@ function ConstructorsChampionship() {
         <div className="standings-card">
             <div className="standings-card-header">
                 <span>Constructors championship</span>
+                {/* TODO: même chose ici pour le round courant */}
             </div>
 
             {error && <p className="standings-error">{error}</p>}
@@ -131,36 +159,38 @@ function ConstructorsChampionship() {
             {loading ? (
                 <p className="standings-loading">Loading...</p>
             ) : (
-                <table className="standings-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Team</th>
-                            <th className="text-right">Wins</th>
-                            <th className="text-right">Pts</th>
-                            <th className="bar-col"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {infos.map(c => (
-                            <tr key={c.classificationId}>
-                                <td className={`pos pos-${c.position}`}>{c.position}</td>
-                                <td>
-                                    <Link to={"/team/" + c.teamId} className="driver-cell">
-                                        <span className="driver-name">{c.team.teamName}</span>
-                                    </Link>
-                                </td>
-                                <td className="text-right text-muted">{c.wins}</td>
-                                <td className="text-right text-bold">{c.points}</td>
-                                <td className="bar-col">
-                                    <div className="bar-wrap">
-                                        <div className="bar" style={{ width: `${(c.points / maxPts) * 100}%` }} />
-                                    </div>
-                                </td>
+                <div className="standings-table-wrap">
+                    <table className="standings-table">
+                        <thead>
+                            <tr>
+                                <th className="pos">#</th>
+                                <th>Team</th>
+                                <th className="text-right wins-col">Wins</th>
+                                <th className="text-right pts-col">Pts</th>
+                                <th className="bar-col"></th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {infos.map(c => (
+                                <tr key={c.classificationId}>
+                                    <td className={`pos pos-${c.position}`}>{c.position}</td>
+                                    <td>
+                                        <Link to={"/team/" + c.teamId} className="driver-cell">
+                                            <span className="driver-name">{c.team.teamName}</span>
+                                        </Link>
+                                    </td>
+                                    <td className="text-right text-muted">{c.wins}</td>
+                                    <td className="text-right text-bold">{c.points}</td>
+                                    <td className="bar-col">
+                                        <div className="bar-wrap">
+                                            <div className="bar" style={{ width: `${(c.points / maxPts) * 100}%` }} />
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             )}
         </div>
     );
