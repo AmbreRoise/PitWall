@@ -177,7 +177,7 @@ function ConstructorsChampionship({ season }: { season: string }) {
                                 <tr key={c.classificationId}>
                                     <td className={`pos pos-${c.position}`}>{c.position}</td>
                                     <td>
-                                        <Link to={"/team/" + c.teamId} className="driver-cell">
+                                        <Link to={"/teams/" + c.teamId} className="driver-cell">
                                             <span className="driver-name">{c.team.teamName}</span>
                                         </Link>
                                     </td>
