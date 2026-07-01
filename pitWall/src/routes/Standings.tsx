@@ -103,7 +103,7 @@ function DriversChampionship({ season }: { season: string }) {
                                         </Link>
                                     </td>
                                     <td>
-                                        <Link to={"teams/" + d.teamId}>
+                                        <Link to={"/teams/" + d.teamId}>
                                             <span className="team-badge">{d.team.teamName}</span>
                                         </Link>
                                     </td>
