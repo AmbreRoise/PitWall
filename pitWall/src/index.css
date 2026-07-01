@@ -944,6 +944,33 @@ ul {
   width: 150px;
 }
 
+.driver-section-label {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.driver-season-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.driver-season-header .driver-section-label {
+  margin: 0;
+}
+
+.dnf-badge {
+  color: var(--f1-red);
+  font-weight: 500;
+  font-size: 0.8rem;
+  cursor: default;
+}
+
 @media (max-width: 720px) {
   .drivers-layout {
     grid-template-columns: 1fr;
