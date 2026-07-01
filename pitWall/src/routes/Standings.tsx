@@ -3,23 +3,23 @@ import { type DriversChampionship, type ConstructorsChampionships } from "../api
 import { get_constructors_championship, get_drivers_championship } from "../api/f1api";
 import { Link } from "react-router";
 
-export default function Standings() {
-    /*
-    TODO : 
-    - rajouter select pour la saison à voir
-    */
+const currentYear = new Date().getFullYear();
+const years = Array.from({ length: currentYear - 1950 + 1 }, (_, i) => currentYear - i);
 
+export default function Standings() {
     const [tab, setTab] = useState<"drivers" | "constructors">("drivers");
-    const [season, setSeason] = useState<string>("2026");
+    const [season, setSeason] = useState<string>(currentYear.toString());
 
     return (
         <div id="info">
             <div className="standings-header">
                 <h1>Standings</h1>
                 <select className="season-select" value={season} onChange={(e) => setSeason(e.target.value)}>
-                    <option value="2026">2026 Season</option>
-                    <option value="2025">2025 Season</option>
-                    <option value="2024">2024 Season</option>
+                    {years.map(element => (
+                        <option key={element} value={element.toString()}>
+                            {element.toString()} Season
+                        </option>
+                    ))}
                 </select>
             </div>
 
