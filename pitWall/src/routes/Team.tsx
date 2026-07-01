@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router"
 import { get_one_team, get_drivers_of_team } from "../api/f1api"
 import type { Driver, Team as TeamType } from "../api/types"
 
+const currentYear = new Date().getFullYear();
+
 export default function Team() {
     const { team_id } = useParams<{ team_id: string }>()
     const [team, setTeam] = useState<TeamType | null>(null)
@@ -70,7 +72,7 @@ export default function Team() {
                         {drivers.map((driver) => (
                             <Link
                                 key={driver.driverId}
-                                to={`/drivers/${driver.driverId}`}
+                                to={`/drivers/${driver.driverId}/${currentYear}`}
                                 className="team-driver-card"
                             >
                                 <p className="team-driver-name">

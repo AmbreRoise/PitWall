@@ -97,7 +97,7 @@ function DriversChampionship({ season }: { season: string }) {
                                 <tr key={d.classificationId}>
                                     <td className={`pos pos-${d.position}`}>{d.position}</td>
                                     <td>
-                                        <Link to={"/drivers/" + d.driverId} className="driver-cell">
+                                        <Link to={"/drivers/" + d.driverId + "/" + season} className="driver-cell">
                                             <span className="driver-name">{d.driver.name} {d.driver.surname}</span>
                                             <span className="driver-short">{d.driver.shortName} · {d.driver.number}</span>
                                         </Link>

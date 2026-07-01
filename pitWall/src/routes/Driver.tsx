@@ -7,11 +7,14 @@ const currentYear = new Date().getFullYear();
 const years = Array.from({ length: currentYear - 1950 + 1 }, (_, i) => currentYear - i);
 
 export default function Driver() {
-    const { driver_id } = useParams();
+    const { driver_id, year: yearParam } = useParams();
 
     const [driverInfo, setDriverInfo] = useState<Driver | null>(null);
     const [seasonData, setSeasonData] = useState<DriverSeason | null>(null);
-    const [year, setYear] = useState<number>(currentYear);
+    const [year, setYear] = useState<number>(() => {
+        const parsedYear = Number(yearParam);
+        return Number.isInteger(parsedYear) ? parsedYear : currentYear;
+    });
     const [loadingCareer, setLoadingCareer] = useState(true);
     const [loadingSeason, setLoadingSeason] = useState(true);
     const [error, setError] = useState<string | null>(null);

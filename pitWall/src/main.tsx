@@ -32,7 +32,7 @@ createRoot(root).render(
 
         <Route path='drivers' element={<Drivers />}>
           <Route index element={<p>Choose a driver from the list</p>} />
-          <Route path=':driver_id' element={<Driver />} />
+          <Route path=':driver_id/:year' element={<Driver />} />
         </Route>
 
         <Route path='teams' element={<Teams />}>
