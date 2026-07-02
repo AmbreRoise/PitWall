@@ -40,10 +40,8 @@ createRoot(root).render(
           <Route path=':team_id' element={<Team />} />
         </Route>
 
-        <Route path='tracks' element={<Tracks />}>
-          <Route index element={<p>Choose a track from the list</p>} />
-          <Route path=':track_id' element={<Track />} />
-        </Route>
+        <Route path='tracks' element={<Tracks />} />
+        <Route path='tracks/:track_id' element={<Track />} />
 
         <Route path='live' element={<Live />} />
       </Route>

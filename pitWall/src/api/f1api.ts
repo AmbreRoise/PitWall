@@ -233,7 +233,7 @@ export async function get_all_tracks(params?: GetTracksProps) {
     return tracks;
 }
 
-export async function get_one_track(trackId: number) {
+export async function get_one_track(trackId: string) {
     const res = await fetch(`${apiBasename}/circuits/${trackId}`);
 
     if (!res.ok) {
