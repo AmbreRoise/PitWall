@@ -78,7 +78,7 @@ function DriversChampionship({ season }: { season: string }) {
             {error && <p className="standings-error">{error}</p>}
 
             {loading ? (
-                <p className="standings-loading">Loading...</p>
+                <p className="standings-loading">Chargement...</p>
             ) : (
                 <div className="standings-table-wrap">
                     <table className="standings-table">
@@ -159,7 +159,7 @@ function ConstructorsChampionship({ season }: { season: string }) {
             {error && <p className="standings-error">{error}</p>}
 
             {loading ? (
-                <p className="standings-loading">Loading...</p>
+                <p className="standings-loading">Chargement...</p>
             ) : (
                 <div className="standings-table-wrap">
                     <table className="standings-table">

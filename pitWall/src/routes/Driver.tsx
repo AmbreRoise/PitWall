@@ -38,7 +38,7 @@ export default function Driver() {
 
         get_one_driver_and_results(driver_id, year)
             .then(setSeasonData)
-            .catch(() => setError("Impossible de charger les résultats pour cette saison"))
+            .catch(() => setError("Impossible de charger les résultats pour la saison " + year))
             .finally(() => setLoadingSeason(false));
     }, [driver_id, year]);
 

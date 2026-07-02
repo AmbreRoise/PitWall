@@ -567,7 +567,7 @@ ul {
 .standings-loading,
 .standings-error {
   padding: 1rem 1.25rem;
-  font-size: 0.875rem;
+  font-size: 1.25rem;
   color: var(--text-muted);
 }
 
@@ -606,7 +606,7 @@ ul {
 
 .teams-status {
   padding: 0 14px;
-  font-size: 0.8rem;
+  font-size: 1.25rem;
   color: var(--text-muted);
 }
 
@@ -813,7 +813,7 @@ ul {
 
 .drivers-status {
   padding: 0 14px;
-  font-size: 0.8rem;
+  font-size: 1.25rem;
   color: var(--text-muted);
 }
 
