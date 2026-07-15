@@ -461,6 +461,10 @@ ul {
   border-bottom: 0.5px solid var(--border);
 }
 
+.standings-table th.text-right {
+  text-align: right;
+}
+
 .standings-table td {
   padding: 0.75rem 1.25rem;
   border-bottom: 0.5px solid var(--border);
@@ -478,7 +482,7 @@ ul {
 .pos {
   font-weight: 500;
   color: var(--text-muted);
-  width: 2.5rem;
+  width: 3rem;
 }
 
 .team-col {
@@ -1188,5 +1192,284 @@ ul {
 
   .track-detail-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ====== Races page ====== */
+
+.races-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.races-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.races-progress {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.races-status {
+  padding: 0.5rem 0;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.races-status--error {
+  color: var(--f1-red);
+}
+
+.races-timeline {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.race-card {
+  flex: 0 0 200px;
+  background: var(--bg-primary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s;
+  opacity: 1;
+}
+
+.race-card:hover {
+  border-color: var(--f1-red);
+  background: var(--bg-secondary);
+  opacity: 1;
+}
+
+.race-card--done {
+  opacity: 0.6;
+}
+
+.race-card--done:hover {
+  opacity: 1;
+}
+
+.race-card--next {
+  border-color: var(--f1-red);
+  background: rgba(225, 6, 0, 0.08);
+}
+
+.race-card--active {
+  border-color: var(--f1-red);
+  background: rgba(225, 6, 0, 0.15);
+}
+
+.race-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.race-card-round {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.race-card-badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--f1-red);
+  background: rgba(225, 6, 0, 0.15);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.race-card-circuit {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.race-card-location {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.race-card-date {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.races-detail {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-primary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+/* ====== Round detail ====== */
+
+.round-status {
+  padding: 0.5rem 0;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+
+.round-status--error {
+  color: var(--f1-red);
+}
+
+.round-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+
+.round-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.round-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.round-date {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.round-schedule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.round-schedule-card {
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.round-schedule-label {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.round-schedule-value {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.round-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.round-podium-card {
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.round-podium-card--1 {
+  border-color: #B8960C;
+  background: rgba(184, 150, 12, 0.08);
+}
+
+.round-podium-card--2 {
+  border-color: #8C8C8C;
+}
+
+.round-podium-card--3 {
+  border-color: #9B6A2F;
+}
+
+.round-podium-pos {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.round-podium-driver {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.round-podium-team {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.round-podium-points {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.round-tabs {
+  margin-bottom: 1.25rem;
+}
+
+.round-table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 720px) {
+  .races-timeline {
+    padding-bottom: 10px;
+  }
+
+  .race-card {
+    flex-basis: 170px;
+  }
+
+  .round-podium {
+    grid-template-columns: 1fr;
   }
 }

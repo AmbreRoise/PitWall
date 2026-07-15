@@ -326,7 +326,7 @@ export async function get_results_of_fp1_of_round(params?: GetResultsProps) {
     }
 
     const json = await res.json();
-    const fp1Results: SessionResult[] = json.fp1Results.map((r: any) => ({
+    const fp1Results: SessionResult[] = json.races.fp1Results.map((r: any) => ({
         id: r.fp1Id,
         driverId: r.driverId,
         teamId: r.teamId,
@@ -366,7 +366,7 @@ export async function get_results_of_fp2_of_round(params?: GetResultsProps) {
     }
 
     const json = await res.json();
-    const fp2Results: SessionResult[] = json.fp2Results.map((r: any) => ({
+    const fp2Results: SessionResult[] = json.races.fp2Results.map((r: any) => ({
         id: r.fp2Id,
         driverId: r.driverId,
         teamId: r.teamId,
@@ -406,7 +406,7 @@ export async function get_results_of_fp3_of_round(params?: GetResultsProps) {
     }
 
     const json = await res.json();
-    const fp3Results: SessionResult[] = json.fp3Results.map((r: any) => ({
+    const fp3Results: SessionResult[] = json.races.fp3Results.map((r: any) => ({
         id: r.fp3Id,
         driverId: r.driverId,
         teamId: r.teamId,
