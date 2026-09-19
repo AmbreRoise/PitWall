@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
 import './index.css'
 import Root from './routes/root.tsx'
 
@@ -21,6 +21,8 @@ createRoot(root).render(
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<Root />}>
+        <Route index element={<Navigate to="/standings" replace />} />
+
         <Route path='standings' element={<Standings />} />
 
         <Route path='races' element={<Races />}>
