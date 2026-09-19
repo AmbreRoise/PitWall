@@ -230,3 +230,107 @@ export type DriverSeason = {
     team: Team,
     results: DriverSeasonResult[]
 }
+
+export type OpenF1Session = {
+    session_key: number,
+    meeting_key: number,
+    session_name: string,
+    session_type: string,
+    date_start: string,
+    date_end: string,
+    gmt_offset: string,
+    year: number,
+    location: string,
+    country_name: string,
+    circuit_short_name: string
+}
+
+export type OpenF1Driver = {
+    session_key: number,
+    meeting_key: number,
+    driver_number: number,
+    broadcast_name: string,
+    full_name: string,
+    name_acronym: string,
+    team_name: string,
+    team_colour: string,
+    headshot_url: string,
+    country_code: string
+}
+
+export type OpenF1Position = {
+    date: string,
+    session_key: number,
+    meeting_key: number,
+    driver_number: number,
+    position: number
+}
+
+export type OpenF1Interval = {
+    date: string,
+    session_key: number,
+    meeting_key: number,
+    driver_number: number,
+    gap_to_leader: number | "+1 LAP" | null,
+    interval: number | "+1 LAP" | null
+}
+
+export type OpenF1Lap = {
+    session_key: number,
+    meeting_key: number,
+    driver_number: number,
+    lap_number: number,
+    date_start: string,
+    lap_duration: number | null,
+    duration_sector_1: number | null,
+    duration_sector_2: number | null,
+    duration_sector_3: number | null,
+    is_pit_out_lap: boolean
+}
+
+export type OpenF1Stint = {
+    session_key: number,
+    meeting_key: number,
+    driver_number: number,
+    stint_number: number,
+    compound: "SOFT" | "MEDIUM" | "HARD" | "INTERMEDIATE" | "WET",
+    lap_start: number,
+    lap_end: number,
+    tyre_age_at_start: number
+}
+
+export type OpenF1RaceControl = {
+    date: string,
+    session_key: number,
+    meeting_key: number,
+    category: string,
+    flag: string | null,
+    scope: string | null,
+    sector: number | null,
+    driver_number: number | null,
+    lap_number: number | null,
+    message: string
+}
+
+export type OpenF1Weather = {
+    date: string,
+    session_key: number,
+    meeting_key: number,
+    air_temperature: number,
+    track_temperature: number,
+    humidity: number,
+    pressure: number,
+    rainfall: number,
+    wind_direction: number,
+    wind_speed: number
+}
+
+export type LiveDriverRow = {
+    driver: OpenF1Driver,
+    position: number | null,
+    gapToLeader: number | "+1 LAP" | null,
+    interval: number | "+1 LAP" | null,
+    lastLapDuration: number | null,
+    compound: OpenF1Stint["compound"] | null,
+    stintCount: number
+}
