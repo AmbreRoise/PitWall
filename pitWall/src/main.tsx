@@ -18,7 +18,7 @@ import Live from './routes/Live.tsx'
 const root = document.getElementById("root")!;
 
 createRoot(root).render(
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
       <Route path="/" element={<Root />}>
         <Route index element={<Navigate to="/standings" replace />} />
